@@ -66,6 +66,7 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.DELETE, "/api/workshops/*/enroll").hasRole("USER")
                                 .requestMatchers(HttpMethod.GET,"/api/enrollments/my").hasRole("USER")
                                 .requestMatchers(HttpMethod.GET, "/api/workshops", "/api/workshops/*").hasAnyRole("ADMIN", "USER")
+                                .requestMatchers(HttpMethod.PATCH, "/api/workshops/*/enrollments/*/attendance).hasRole("ADMIN")
                                 .anyRequest().authenticated()
                 ).addFilterBefore(new JwtAuthenticationFilter(jwtDecoder, userRepository),
                         UsernamePasswordAuthenticationFilter.class);
