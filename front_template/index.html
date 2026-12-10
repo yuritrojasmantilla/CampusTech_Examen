@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#264be0">
+  <title>CampusTechHub | Aprende y conecta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <main id="loginView" class="login-layout">
+    <section class="login-visual" aria-label="Bienvenida">
+      <a class="brand brand-light" href="#"><span class="brand-mark">C<span>✳</span></span><span>Campus<span class="brand-sub">TechHub</span></span></a>
+      <div class="intro"><div class="eyebrow light"><span></span> UN LUGAR PARA APRENDER</div><h1>Las buenas ideas<br>se construyen <em>juntos.</em></h1><p>Aprende, comparte y conecta con una comunidad que crece contigo.</p>
+        <div class="orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">✳</div><div class="float-card float-top"><span class="float-icon">↗</span><span><b>Tu próximo paso</b><small>Aprender algo nuevo</small></span></div><div class="float-card float-bottom"><span class="float-icon pale">✦</span><span><b>Ideas en comunidad</b><small>Conecta y comparte</small></span></div></div>
+      </div><div class="visual-footer"><span>APRENDE A TU RITMO</span><span>© CAMPUS TECH HUB</span></div>
+    </section>
+    <section class="login-panel"><div class="login-top">UNA COMUNIDAD, INFINITAS IDEAS <span>✳</span></div><div class="login-content">
+      <div class="section-label">HOLA DE NUEVO <span>✳</span></div><h2>Qué bueno<br>verte por aquí<span class="blue-dot">.</span></h2><p class="muted login-copy">Inicia sesión para descubrir todo lo que puedes aprender.</p>
+      <form id="loginForm" class="form-stack"><label>Correo electrónico<input id="email" type="email" name="email" autocomplete="username" placeholder="tunombre@correo.com" required></label>
+        <label>Contraseña<div class="password-wrap"><input id="password" type="password" name="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required><button type="button" class="text-button reveal" id="togglePassword" aria-label="Mostrar contraseña">Mostrar</button></div></label>
+        <div id="loginError" class="alert error" role="alert" hidden></div><button class="button primary full" type="submit">Iniciar sesión <span>↗</span></button>
+      </form><div class="login-note"><span class="note-icon">i</span><p>¿Aún no tienes una cuenta?<br><strong>Solicita tu acceso a un administrador.</strong></p></div>
+    </div><div class="panel-footer">HECHO PARA PERSONAS CURIOSAS <span>✳</span></div></section>
+  </main>
+
+  <div id="appView" class="app-shell" hidden>
+    <aside class="sidebar"><a class="brand" href="#"><span class="brand-mark">C<span>✳</span></span><span>Campus<span class="brand-sub">TechHub</span></span></a><div class="side-caption">TU ESPACIO</div><nav id="navigation" class="navigation" aria-label="Navegación principal"></nav><div class="sidebar-bottom"><div class="side-card"><span>✳</span><b>Aprender es<br>un buen plan.</b><small>Explora algo nuevo hoy.</small></div><button class="logout text-button" id="logoutButton">↪ &nbsp; Cerrar sesión</button></div></aside>
+    <div class="main-area"><header class="topbar"><button id="mobileMenu" class="mobile-menu" aria-label="Abrir menú">☰</button><div class="top-caption">EL CONOCIMIENTO NOS CONECTA <span>✳</span></div><div class="user-chip"><span class="avatar" id="avatar">U</span><span><strong id="userName">Usuario</strong><small id="userRole">Participante</small></span></div></header>
+      <main class="content"><div id="notice" class="alert" role="status" hidden></div><div id="page"></div></main>
+      <footer class="app-footer"><span>© CAMPUS TECH HUB</span><span>UN ESPACIO PARA CRECER <b>✳</b></span></footer>
+    </div>
+  </div>
+  <div id="modal" class="modal" hidden><div class="modal-backdrop" data-close></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header class="modal-head"><div><div class="section-label">CAMPUS TECH HUB <span>✳</span></div><h2 id="modalTitle"></h2></div><button class="icon-button" id="closeModal" type="button" aria-label="Cerrar">×</button></header><div id="modalBody"></div></section></div>
+</body>
+</html>
