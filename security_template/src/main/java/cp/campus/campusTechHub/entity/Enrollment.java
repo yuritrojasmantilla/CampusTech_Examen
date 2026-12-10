@@ -24,6 +24,9 @@ public class Enrollment {
     @Column(nullable = false, length = 15)
     private EnrollmentStatus status = EnrollmentStatus.ACTIVE;
 
+    @Column(nullable = false)
+    private Boolean attended = false;
+
     @ManyToOne(optional = false) // A user can have many enrollments.
     @JoinColumn(name = "user_id", nullable = false)
     private User user;

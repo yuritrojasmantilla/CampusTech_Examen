@@ -10,6 +10,7 @@ public record EnrollmentResponse(
         Long workshopId,
         String workshopTitle,
         LocalDateTime enrolledAt,
-        EnrollmentStatus status
+        EnrollmentStatus status,
+        Boolean attended
 ) {
 }
