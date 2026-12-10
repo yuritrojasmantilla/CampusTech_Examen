@@ -425,3 +425,6 @@ Cliente web sin frameworks, separado en `index.html`, `styles.css` y `app.js`.
 - Cada integrante trabajó en su propia rama (`dev-Sebastian`, `dev-Yuritza`, `dev-Angel`), creada a partir de `main` y publicada en GitHub.
 - Los avances se integraron en `main` mediante **Pull Requests**.
 - Los commits siguen la convención `feat:`, `fix:`, `refactor:`, `docs:` y `build:`.
+
+
+<img width="1294" height="899" alt="image" src="https://github.com/user-attachments/assets/0d994080-fde1-4b7e-9cb8-8d5b03f22c46" />
