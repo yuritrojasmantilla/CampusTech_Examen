@@ -1,22 +1,21 @@
 package cp.campus.campusTechHub.controller;
 
+import cp.campus.campusTechHub.dto.AttendanceRequest;
 import cp.campus.campusTechHub.dto.EnrollmentResponse;
+import cp.campus.campusTechHub.dto.WorkshopResponse;
+import cp.campus.campusTechHub.dto.WorkshopStatusRequest;
 import cp.campus.campusTechHub.service.EnrollmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -78,7 +77,7 @@ public class EnrollmentController {
                 .status(HttpStatus.CREATED)
                 .body(enrollment);
     }
-//kkkkkk
+
     @DeleteMapping("/workshops/{workshopId}/enroll")
     @Operation(summary = "Cancel an enrollment",
             description = "Cancels the authenticated user's workshop enrollment")
@@ -110,4 +109,16 @@ public class EnrollmentController {
             throw new BadCredentialsException("Identidad inválida");
         }
     }
+
+    @PatchMapping("/workshops/{workshopId}/enrollments/{userId}/attendance")
+    @Operation(summary = "Registrar Asistencia",
+            description = "Registrar asistencia del usuario en un curso inscrito por este")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Attendance updated"),
+            @ApiResponse(responseCode = "404", description = "Workshop not found"),
+            @ApiResponse(responseCode = "409", description = "Workshop is already cancelled or completed")
+    public ResponseEntity<EnrollmentResponse> changeAttendance(@PathVariable Long id, @Valid @RequestBody AttendanceRequest request) {
+            return ResponseEntity.ok(enrollmentService.attended(id, request));
+            }
 }
+

@@ -1,12 +1,13 @@
 package cp.campus.campusTechHub.service;
 
-import cp.campus.campusTechHub.dto.EnrollmentResponse;
+import cp.campus.campusTechHub.dto.*;
 import cp.campus.campusTechHub.entity.*;
 import cp.campus.campusTechHub.exceptions.BusinessRuleException;
 import cp.campus.campusTechHub.exceptions.ResourceNotFoundException;
 import cp.campus.campusTechHub.repository.EnrollmentRepository;
 import cp.campus.campusTechHub.repository.UserRepository;
 import cp.campus.campusTechHub.repository.WorkshopRepository;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.stereotype.Service;
@@ -131,6 +132,25 @@ public class EnrollmentService {
 
         enrollment.cancel();
         enrollmentRepository.save(enrollment);
+    }
+
+    @Transactional
+    public attended(@NotNull @Positive Long userId, @NotNull @Positive Long workshopId, @NotNull @Valid AttendanceRequest request) {
+        getUser(userId);
+        Workshop workshop = getWorkshop(workshopId);
+
+        if (workshop.getStatus() == WorkshopStatus.SCHEDULED || workshop.getStatus() != WorkshopStatus.CANCELLED) {
+            throw new BusinessRuleException("Solo puedes registrar asistencia en talleres en progreso o finalizados");
+        }
+
+        Enrollment enrollment = enrollmentRepository.findByUserIdAndWorkshopIdAndStatus(
+                userId, workshopId, EnrollmentStatus.ACTIVE
+        ) . orElseThrow(() -> new ResourceNotFoundException("No tienes una inscripción activa en este taller"));
+
+        Enrollment.attended(
+                request.attended();
+
+        return toResponse(Enrollment);
     }
 
     private EnrollmentResponse toResponse(Enrollment enrollment) {
