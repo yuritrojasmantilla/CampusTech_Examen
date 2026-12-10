@@ -78,7 +78,7 @@ public class EnrollmentController {
                 .status(HttpStatus.CREATED)
                 .body(enrollment);
     }
-
+//kkkkkk
     @DeleteMapping("/workshops/{workshopId}/enroll")
     @Operation(summary = "Cancel an enrollment",
             description = "Cancels the authenticated user's workshop enrollment")
